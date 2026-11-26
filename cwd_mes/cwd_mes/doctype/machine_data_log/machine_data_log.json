@@ -1,0 +1,125 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "field:event_id",
+  "creation": "2026-11-19 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "event_id",
+    "machine",
+    "event_type",
+    "column_break_1",
+    "event_time",
+    "received_time",
+    "source_mode",
+    "section_break_payload",
+    "status",
+    "processing_status",
+    "error_message",
+    "payload"
+  ],
+  "fields": [
+    {
+      "fieldname": "event_id",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Event ID (UUID)",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "machine",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Machine",
+      "options": "Machine Master",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "event_type",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Event Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "event_time",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "Event Time (UTC)",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "received_time",
+      "fieldtype": "Datetime",
+      "label": "Received Time"
+    },
+    {
+      "default": "simulation",
+      "fieldname": "source_mode",
+      "fieldtype": "Select",
+      "label": "Source Mode",
+      "options": "simulation\nphysical"
+    },
+    {
+      "fieldname": "section_break_payload",
+      "fieldtype": "Section Break",
+      "label": "Processing & Payload"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Data",
+      "label": "Machine State"
+    },
+    {
+      "default": "Validated",
+      "fieldname": "processing_status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Processing Status",
+      "options": "Validated\nPending\nRejected\nDeadLetter\nApproved\nPosted"
+    },
+    {
+      "fieldname": "error_message",
+      "fieldtype": "Small Text",
+      "label": "Error Message"
+    },
+    {
+      "fieldname": "payload",
+      "fieldtype": "Code",
+      "label": "Raw Event JSON",
+      "options": "JSON"
+    }
+  ],
+  "module": "CWD MES",
+  "name": "Machine Data Log",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Manufacturing User"
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 0
+}

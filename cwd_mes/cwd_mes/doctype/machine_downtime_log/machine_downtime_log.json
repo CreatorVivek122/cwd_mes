@@ -1,0 +1,99 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "format:DT-{machine}-{YYYYMMDD}-{#####}",
+  "creation": "2026-11-19 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "machine",
+    "start_time",
+    "end_time",
+    "duration_seconds",
+    "column_break_1",
+    "reason",
+    "alarm_reference",
+    "work_order",
+    "source_mode"
+  ],
+  "fields": [
+    {
+      "fieldname": "machine",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Machine",
+      "options": "Machine Master",
+      "reqd": 1
+    },
+    {
+      "fieldname": "start_time",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "Start Time",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_time",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "End Time"
+    },
+    {
+      "fieldname": "duration_seconds",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Duration (Seconds)"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "reason",
+      "fieldtype": "Data",
+      "label": "Reason / Category"
+    },
+    {
+      "fieldname": "alarm_reference",
+      "fieldtype": "Data",
+      "label": "Alarm Reference"
+    },
+    {
+      "fieldname": "work_order",
+      "fieldtype": "Link",
+      "label": "Work Order",
+      "options": "Work Order"
+    },
+    {
+      "default": "simulation",
+      "fieldname": "source_mode",
+      "fieldtype": "Select",
+      "label": "Source Mode",
+      "options": "simulation\nphysical"
+    }
+  ],
+  "module": "CWD MES",
+  "name": "Machine Downtime Log",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Manufacturing User"
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

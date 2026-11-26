@@ -1,0 +1,116 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "format:ALM-{machine}-{YYYYMMDD}-{#####}",
+  "creation": "2026-11-19 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "machine",
+    "alarm_code",
+    "severity",
+    "column_break_1",
+    "status",
+    "start_time",
+    "end_time",
+    "acknowledged_by",
+    "source_mode",
+    "section_break_desc",
+    "description"
+  ],
+  "fields": [
+    {
+      "fieldname": "machine",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Machine",
+      "options": "Machine Master",
+      "reqd": 1
+    },
+    {
+      "fieldname": "alarm_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Alarm Code",
+      "reqd": 1
+    },
+    {
+      "default": "CRITICAL",
+      "fieldname": "severity",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Severity",
+      "options": "INFO\nWARNING\nCRITICAL"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "Active",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Active\nCleared\nAcknowledged"
+    },
+    {
+      "fieldname": "start_time",
+      "fieldtype": "Datetime",
+      "label": "Trigger Time",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_time",
+      "fieldtype": "Datetime",
+      "label": "Cleared Time"
+    },
+    {
+      "fieldname": "acknowledged_by",
+      "fieldtype": "Link",
+      "label": "Acknowledged By",
+      "options": "User"
+    },
+    {
+      "default": "simulation",
+      "fieldname": "source_mode",
+      "fieldtype": "Select",
+      "label": "Source Mode",
+      "options": "simulation\nphysical"
+    },
+    {
+      "fieldname": "section_break_desc",
+      "fieldtype": "Section Break",
+      "label": "Alarm Details"
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Small Text",
+      "label": "Description / Root Cause"
+    }
+  ],
+  "module": "CWD MES",
+  "name": "Machine Alarm Log",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Manufacturing User"
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

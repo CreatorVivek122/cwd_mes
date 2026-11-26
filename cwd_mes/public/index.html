@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Manufacturing Execution System — ERPNext</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏭</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        try {
+          var theme = 'light';
+          if (window.parent && window.parent !== window && window.parent.document) {
+            theme = window.parent.document.documentElement.getAttribute('data-theme') ||
+                    window.parent.document.documentElement.getAttribute('data-theme-mode') ||
+                    theme;
+          } else {
+            theme = localStorage.getItem('cwd_mes_theme') ||
+                    localStorage.getItem('theme') ||
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          }
+          if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.classList.remove('dark');
+          }
+        } catch(e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/cwd_mes/assets/index-oiV_x9dM.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/cwd_mes/assets/index-DfQLJJG6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

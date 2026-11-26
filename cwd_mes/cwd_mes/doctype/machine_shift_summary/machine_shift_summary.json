@@ -1,0 +1,169 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "format:OEE-{machine}-{date}-{shift}",
+  "creation": "2026-11-19 10:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "machine",
+    "shift",
+    "date",
+    "column_break_1",
+    "total_count",
+    "good_count",
+    "reject_count",
+    "section_break_time",
+    "planned_time_mins",
+    "running_time_mins",
+    "column_break_2",
+    "idle_time_mins",
+    "downtime_mins",
+    "section_break_oee",
+    "availability",
+    "performance",
+    "column_break_3",
+    "quality",
+    "oee"
+  ],
+  "fields": [
+    {
+      "fieldname": "machine",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Machine",
+      "options": "Machine Master",
+      "reqd": 1
+    },
+    {
+      "fieldname": "shift",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Shift",
+      "reqd": 1
+    },
+    {
+      "fieldname": "date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "total_count",
+      "fieldtype": "Int",
+      "label": "Total Produced"
+    },
+    {
+      "default": "0",
+      "fieldname": "good_count",
+      "fieldtype": "Int",
+      "label": "Good Parts"
+    },
+    {
+      "default": "0",
+      "fieldname": "reject_count",
+      "fieldtype": "Int",
+      "label": "Rejects"
+    },
+    {
+      "fieldname": "section_break_time",
+      "fieldtype": "Section Break",
+      "label": "Operating Time (Minutes)"
+    },
+    {
+      "default": "480.0",
+      "fieldname": "planned_time_mins",
+      "fieldtype": "Float",
+      "label": "Planned Production Time (mins)"
+    },
+    {
+      "default": "0.0",
+      "fieldname": "running_time_mins",
+      "fieldtype": "Float",
+      "label": "Running Time (mins)"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0.0",
+      "fieldname": "idle_time_mins",
+      "fieldtype": "Float",
+      "label": "Idle Time (mins)"
+    },
+    {
+      "default": "0.0",
+      "fieldname": "downtime_mins",
+      "fieldtype": "Float",
+      "label": "Downtime (mins)"
+    },
+    {
+      "fieldname": "section_break_oee",
+      "fieldtype": "Section Break",
+      "label": "OEE Metrics (%)"
+    },
+    {
+      "default": "0.0",
+      "fieldname": "availability",
+      "fieldtype": "Percent",
+      "in_list_view": 1,
+      "label": "Availability"
+    },
+    {
+      "default": "0.0",
+      "fieldname": "performance",
+      "fieldtype": "Percent",
+      "in_list_view": 1,
+      "label": "Performance"
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0.0",
+      "fieldname": "quality",
+      "fieldtype": "Percent",
+      "in_list_view": 1,
+      "label": "Quality"
+    },
+    {
+      "default": "0.0",
+      "fieldname": "oee",
+      "fieldtype": "Percent",
+      "in_list_view": 1,
+      "label": "Overall OEE"
+    }
+  ],
+  "module": "CWD MES",
+  "name": "Machine Shift Summary",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "read": 1,
+      "role": "Manufacturing User"
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

@@ -1,0 +1,24 @@
+# Python bytecode & packaging build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# Testing / tooling / OS files
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+*.log
+*.tmp
+node_modules/
+
+# Keep prebuilt SPA assets tracked so bench get-app / Docker builds work directly:
+!cwd_mes/public/assets/
+!cwd_mes/public/js/
+!cwd_mes/public/images/
+
