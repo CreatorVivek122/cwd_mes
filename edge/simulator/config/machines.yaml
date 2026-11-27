@@ -1,0 +1,87 @@
+version: "1.0"
+site_id: "cwdin_demo"
+update_interval_seconds: 2.0
+simulation_speed: 1.0
+
+defaults:
+  work_order: "MFG-WO-2026-0001"
+  item_code: "CWD-SOUNDBOX-MAIN-PCB"
+  operation: "SMT Assembly & Inspection"
+  shift: "Shift-A"
+
+machines:
+  - id: "FUJI_NXT_M6III_01"
+    name: "Fuji NXT M6III Pick-and-Place"
+    type: "pick_and_place"
+    manufacturer: "Fuji"
+    model: "NXT M6III"
+    target_count: 500
+    nominal_cycle_time: 4.2
+    initial_status: "RUNNING"
+    measurements:
+      vacuum_pressure_kpa: -85.2
+      head_temperature_c: 34.5
+      placements_per_board: 48
+
+  - id: "HELLER_1910_MKV_01"
+    name: "Heller 1910 MKV Reflow Oven"
+    type: "reflow_oven"
+    manufacturer: "Heller"
+    model: "1910 MKV"
+    target_count: 500
+    nominal_cycle_time: 15.0
+    initial_status: "RUNNING"
+    measurements:
+      conveyor_speed_m_min: 0.95
+      oxygen_ppm: 25.0
+      zone_temperatures:
+        zone_1: 155.0
+        zone_2: 170.0
+        zone_3: 185.0
+        zone_4: 210.0
+        zone_5: 245.0
+        zone_6: 250.0
+        zone_7: 230.0
+        zone_8: 190.0
+
+  - id: "YAMAHA_YCP10_01"
+    name: "Yamaha YCP10 Solder Paste Printer"
+    type: "solder_printer"
+    manufacturer: "Yamaha"
+    model: "YCP10"
+    target_count: 500
+    nominal_cycle_time: 12.0
+    initial_status: "RUNNING"
+    measurements:
+      squeegee_pressure_n: 110.0
+      printing_speed_mm_s: 45.0
+      cleaning_interval_cycles: 10
+
+  - id: "MAGICRAY_ICON_D_01"
+    name: "MAGICRAY ICON D AOI Inspection"
+    type: "aoi_inspection"
+    manufacturer: "MAGICRAY"
+    model: "ICON D"
+    target_count: 500
+    nominal_cycle_time: 6.5
+    initial_status: "RUNNING"
+    measurements:
+      camera_resolution_um: 15.0
+      inspection_time_ms: 6200
+    quality:
+      target_pass_rate: 0.985
+
+  - id: "HAITIAN_MA860_01"
+    name: "Haitian MA860/280G II Moulding"
+    type: "injection_moulding"
+    manufacturer: "Haitian"
+    model: "MA860/280G II"
+    target_count: 200
+    nominal_cycle_time: 22.0
+    initial_status: "RUNNING"
+    measurements:
+      melt_temperature_c: 215.0
+      injection_pressure_bar: 135.0
+      clamping_force_kn: 2800.0
+      oil_temperature_c: 42.0
+

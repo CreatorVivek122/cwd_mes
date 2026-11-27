@@ -1,4 +1,4 @@
-# Python bytecode & packaging build artifacts
+# Python bytecode & packaging artifacts
 __pycache__/
 *.py[cod]
 *$py.class
@@ -8,17 +8,29 @@ build/
 dist/
 *.egg
 
-# Testing / tooling / OS files
+# Virtualenvs, Node modules, tests & OS temp files
+.venv/
+venv/
+node_modules/
 .pytest_cache/
 .coverage
 htmlcov/
 .DS_Store
 *.log
 *.tmp
-node_modules/
 
-# Keep prebuilt SPA assets tracked so bench get-app / Docker builds work directly:
+# Local secrets & runtime edge volumes / export folders
+.env
+edge/.env
+edge/scripts/magicray_export_drop/
+edge/docker/mosquitto/data/*
+!edge/docker/mosquitto/data/.gitkeep
+edge/docker/mosquitto/log/*
+!edge/docker/mosquitto/log/.gitkeep
+edge/docker/streampipes/*
+!edge/docker/streampipes/.gitkeep
+
+# Keep prebuilt SPA assets tracked so bench get-app / Docker builds work directly
 !cwd_mes/public/assets/
 !cwd_mes/public/js/
 !cwd_mes/public/images/
-

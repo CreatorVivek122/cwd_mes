@@ -1,0 +1,97 @@
+version: "3.8"
+
+name: cwdin-mes
+
+networks:
+  mes-net:
+    name: cwdin-mes-net
+    driver: bridge
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
+  streampipes-couchdb-data:
+
+services:
+  # MQTT Message Broker
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: cwdin-mes-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9002:9002"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    networks:
+      mes-net:
+        aliases:
+          - mosquitto
+    mem_limit: 128m
+
+  # StreamPipes Configuration Storage
+  couchdb:
+    image: couchdb:3.3.3
+    container_name: cwdin-mes-couchdb
+    restart: unless-stopped
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=admin
+    volumes:
+      - streampipes-couchdb-data:/opt/couchdb/data
+    networks:
+      mes-net:
+        aliases:
+          - couchdb
+    mem_limit: 256m
+
+  # Apache StreamPipes Backend
+  backend:
+    image: apachestreampipes/backend:0.95.0
+    container_name: cwdin-mes-streampipes-backend
+    restart: unless-stopped
+    depends_on:
+      - couchdb
+    environment:
+      - SP_COUCHDB_HOST=couchdb
+      - SP_COUCHDB_PORT=5984
+      - SP_COUCHDB_PROTOCOL=http
+      - SP_BACKEND_HOST=backend
+    networks:
+      mes-net:
+        aliases:
+          - backend
+    mem_limit: 512m
+
+  # Apache StreamPipes Web UI
+  ui:
+    image: apachestreampipes/ui:0.95.0
+    container_name: cwdin-mes-streampipes-ui
+    restart: unless-stopped
+    ports:
+      - "8082:8088"
+    depends_on:
+      - backend
+    networks:
+      mes-net:
+        aliases:
+          - ui
+    mem_limit: 128m
+
+  # Apache StreamPipes Pipeline Extensions & Adapters (Connect)
+  extensions-all-jvm:
+    image: apachestreampipes/extensions-all-jvm:0.95.0
+    container_name: cwdin-mes-streampipes-extensions
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      - SP_BACKEND_HOST=backend
+      - SP_BACKEND_PORT=7070
+    networks:
+      mes-net:
+        aliases:
+          - extensions-all-jvm
+    mem_limit: 512m
