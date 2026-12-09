@@ -30,3 +30,35 @@ Requires `erpnext` installed on the bench/site.
 ## 2. Run Mosquitto, StreamPipes & Connectors (`edge/`)
 
 See [edge/README.md](edge/README.md) for quick-start commands to bring up Mosquitto (`1883`/`9002`), Apache StreamPipes (`8082`), the MQTT bridge (`integration-service`), and the MagicRay CUBE-D file-drop agent authenticated via `ERPNEXT_API_TOKEN`.
+
+---
+
+## 3. Show / Hide the CWD MES Icon on Frappe Desk
+
+`hooks.py` registers `cwd_mes.setup.has_app_permission` under `add_to_apps_screen` so you can toggle the **CWD MES** app icon without uninstalling the app:
+
+### Option A — Manual Toggle (`enable_mes`)
+```bash
+# Hide the CWD MES icon
+bench --site <your-site> set-config enable_mes 0
+
+# Show the CWD MES icon (default)
+bench --site <your-site> set-config enable_mes 1
+```
+
+### Option B — Show Icon Only When Edge Service Is Running (`mes_require_edge`)
+If you want the icon to appear only when Mosquitto / the edge stack is running:
+```bash
+# Enable edge-service check (defaults to 172.17.0.1:1883)
+bench --site <your-site> set-config mes_require_edge 1
+
+# Optional: customize broker host/port checked by ERPNext
+bench --site <your-site> set-config mes_mqtt_host 172.17.0.1
+bench --site <your-site> set-config mes_mqtt_port 1883
+```
+
+If running in Docker (`frappe_docker`), prefix commands with `docker exec frappe_docker-backend-1`:
+```bash
+docker exec frappe_docker-backend-1 bench --site frontend set-config enable_mes 0
+docker exec frappe_docker-backend-1 bench --site frontend set-config mes_require_edge 1
+```

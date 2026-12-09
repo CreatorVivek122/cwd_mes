@@ -20,6 +20,7 @@ add_to_apps_screen = [
         "logo": "/assets/cwd_mes/images/cwd-mes-logo.svg",
         "title": "CWD MES",
         "route": "/desk/mes-dashboard",
+        "has_permission": "cwd_mes.setup.has_app_permission",
     }
 ]
 

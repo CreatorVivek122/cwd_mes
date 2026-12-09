@@ -1,4 +1,5 @@
 import os
+import socket
 import frappe
 
 
@@ -57,3 +58,39 @@ def before_uninstall():
             os.remove(store_path)
     except Exception:
         pass
+
+
+def _is_truthy(val, default=True):
+    if val is None:
+        return default
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return bool(val)
+    return str(val).strip().lower() not in ("0", "false", "no", "off", "")
+
+
+def has_app_permission():
+    """Control CWD MES icon visibility on the Frappe Desk app screen.
+
+    Controlled by site_config.json keys:
+      - enable_mes (default True): set to 0/false to hide the icon without uninstalling.
+      - mes_require_edge (default False): set to 1/true to show the icon only when the
+        MES MQTT/edge broker (mes_mqtt_host:mes_mqtt_port) is reachable.
+    """
+    if frappe.session.user == "Guest":
+        return False
+
+    if not _is_truthy(frappe.conf.get("enable_mes"), default=True):
+        return False
+
+    if _is_truthy(frappe.conf.get("mes_require_edge"), default=False):
+        host = frappe.conf.get("mes_mqtt_host") or "172.17.0.1"
+        port = int(frappe.conf.get("mes_mqtt_port") or 1883)
+        try:
+            with socket.create_connection((host, port), timeout=0.3):
+                return True
+        except OSError:
+            return False
+
+    return True
